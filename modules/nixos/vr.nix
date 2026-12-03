@@ -1,14 +1,15 @@
-{ lib, pkgs, ... }:
+{ lib, unstable, pkgs, ... }:
 {
   services.wivrn = {
     enable = true;
     openFirewall = true;
+    package = unstable.wivrn;
   };
 
   environment.systemPackages = with pkgs; [
     wayvr
     android-tools
-    bs-manager
+    unstable.bs-manager
   ];
 
   programs.steam.package = lib.mkDefault (

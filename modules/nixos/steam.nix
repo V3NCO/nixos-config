@@ -42,10 +42,14 @@
   hardware.graphics.enable32Bit = true;
 
   boot.kernelModules = [
-      "uhid"             # HID over GATT via BlueZ
-      "hid-sony"         # DS3/DS4 legacy path
-      "hid-playstation"  # DS4/DualSense on newer kernels
-    ];
+    "uhid"             # HID over GATT via BlueZ
+    "hid-sony"         # DS3/DS4 legacy path
+    "hid-playstation"  # DS4/DualSense on newer kernels
+  ];
+
+  boot.kernelParams = [
+    "transparent_hugepage_tmpfs=advise"
+  ];
 
   # BlueZ: enable experimental (helps with PlayStation features and DS3 pairing)
   hardware.bluetooth.settings.General.Experimental = true;
