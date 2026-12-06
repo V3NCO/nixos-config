@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   nix.settings = {
-    experimental-features = "nix-command flakes";
+    experimental-features = ["nix-command" "flakes"];
     accept-flake-config = true;
     substituters = [
       "https://nixos-apple-silicon.cachix.org"

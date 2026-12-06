@@ -27,7 +27,6 @@
 
   services.flatpak.enable = true;
   environment.systemPackages = with pkgs; [
-    gpu-screen-recorder-gtk
     (symlinkJoin {
       name = "android-studio-wrapped";
       paths = [ unstable.android-studio ];
@@ -70,8 +69,6 @@
     itch
     itch-dl
     unstable.picard
-    affine-bin
-    anytype
     ledger-live-desktop
     osu-lazer-bin
     prismlauncher
@@ -79,7 +76,7 @@
     owmods-gui
     ryubing
     r2modman
-    libreoffice-qt-fresh
+    libreoffice-qt
     via
     typst
     crosspipe
@@ -91,6 +88,6 @@
   services.fprintd.enable = true;
   programs.nix-ld.enable = true;
   networking.hostName = "comet";
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
   hardware.ledger.enable = true;
 }

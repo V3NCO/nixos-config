@@ -2,7 +2,7 @@
 {
   programs.steam = {
     enable = true;
-    extraCompatPackages = [pkgs.proton-ge-bin];
+    extraCompatPackages = [pkgs.proton-ge-bin pkgs.proton-cachyos-bin];
     protontricks.enable = true;
     extest.enable = true;
     remotePlay.openFirewall = true;

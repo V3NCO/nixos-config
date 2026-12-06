@@ -1,4 +1,4 @@
-{ inputs, unstable, pkgs, ... }:
+{ inputs, lib, unstable, pkgs, ... }:
 {
   imports = [
     # Include the results of the hardware scan.
@@ -30,13 +30,12 @@
     ../../modules/nixos/fonts
     ../../modules/nixos/vr.nix
     ./keyboard.nix
-    inputs.gsr-ui-nix.nixosModules.default
   ];
 
   programs.gpu-screen-recorder = {
-    package = inputs.gsr-ui-nix.packages.${pkgs.stdenv.hostPlatform.system}.gpu-screen-recorder;
     enable = true;
     ui.enable = true;
+    gtk.enable = true;
   };
 
 
@@ -133,8 +132,6 @@
     lutris
     itch
     itch-dl
-    affine-bin
-    anytype
     ledger-live-desktop
     osu-lazer-bin
     (prismlauncher.override {
@@ -149,7 +146,7 @@
       ];
       jdks = [
         graalvmPackages.graalvm-ce
-        zulu8
+        openjdk8
         zulu17
         zulu
       ];
@@ -160,7 +157,7 @@
     owmods-gui
     ryubing
     r2modman
-    libreoffice-qt-fresh
+    libreoffice-qt
     via
     typst
     crosspipe
@@ -176,6 +173,6 @@
 
   programs.nix-ld.enable = true;
   networking.hostName = "quasar";
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
   hardware.ledger.enable = true;
 }

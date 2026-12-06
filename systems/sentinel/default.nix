@@ -60,5 +60,5 @@
   };
   nixpkgs.config.allowUnfree = true;
   networking.hostName = "sentinel";
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }

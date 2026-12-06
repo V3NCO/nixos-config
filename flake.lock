@@ -166,100 +166,6 @@
         "type": "github"
       }
     },
-    "flake-utils_2": {
-      "inputs": {
-        "systems": "systems"
-      },
-      "locked": {
-        "lastModified": 1791914995,
-        "narHash": "sha256-Zf/xfQEAasnwnmEfHqW/4hjDE/s44yn2hD4RuVIZRjA=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "b7a79d3fea1e214f6d668d521cecec0c01e26544",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
-    "gpu-screen-recorder": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793771691,
-        "narHash": "sha256-3uIo6G6w2Ey8vymxWQB6YW6LZz85Xs1nhjPyTpQhsLI=",
-        "ref": "refs/heads/master",
-        "rev": "f97d1e392816503282d20a0804c3ce3fd2943767",
-        "revCount": 1550,
-        "type": "git",
-        "url": "https://repo.dec05eba.com/gpu-screen-recorder"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://repo.dec05eba.com/gpu-screen-recorder"
-      }
-    },
-    "gpu-screen-recorder-notification": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793713268,
-        "narHash": "sha256-hPA1OLIxlwJAGTvUXWwgqRV3x5L+qkXGYa3A44w2nSc=",
-        "ref": "refs/heads/master",
-        "rev": "cc7913385cf563bec62224687971005ee594c118",
-        "revCount": 122,
-        "submodules": true,
-        "type": "git",
-        "url": "https://repo.dec05eba.com/gpu-screen-recorder-notification"
-      },
-      "original": {
-        "submodules": true,
-        "type": "git",
-        "url": "https://repo.dec05eba.com/gpu-screen-recorder-notification"
-      }
-    },
-    "gpu-screen-recorder-ui": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793880671,
-        "narHash": "sha256-NjymQLdlW/Hvm0BmWIWJfUeyhw4r/l2zE3SBmQIE+mQ=",
-        "ref": "refs/heads/master",
-        "rev": "61b1a50ce43eeceb3579c54dfe8320f677e7a9fc",
-        "revCount": 785,
-        "submodules": true,
-        "type": "git",
-        "url": "https://repo.dec05eba.com/gpu-screen-recorder-ui"
-      },
-      "original": {
-        "submodules": true,
-        "type": "git",
-        "url": "https://repo.dec05eba.com/gpu-screen-recorder-ui"
-      }
-    },
-    "gsr-ui-nix": {
-      "inputs": {
-        "flake-utils": "flake-utils_2",
-        "gpu-screen-recorder": "gpu-screen-recorder",
-        "gpu-screen-recorder-notification": "gpu-screen-recorder-notification",
-        "gpu-screen-recorder-ui": "gpu-screen-recorder-ui",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794089187,
-        "narHash": "sha256-Aj+53YMT178GZON48eurqcDObCia+hx9qOwd5a/rwUc=",
-        "owner": "rPlakama",
-        "repo": "gsr-ui-nix",
-        "rev": "89ac44e184e5d166d1b15d3a93f9c9c1eaed483c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "rPlakama",
-        "repo": "gsr-ui-nix",
-        "type": "github"
-      }
-    },
     "hajdentity": {
       "inputs": {
         "nixpkgs": "nixpkgs"
@@ -285,11 +191,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796531898,
-        "narHash": "sha256-qbubcicmDsxsUVthUv5WFdfAdWdFfyQmlPjSkFQ4MZs=",
+        "lastModified": 1796442876,
+        "narHash": "sha256-VjVgiw06w0p7noFCoSdJb61D+RtM8mHN+z3WCBzjlGA=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "f06f91ad43ac40f9919a32d671feff3777260870",
+        "rev": "40c962e04f1b4b9cc9d3c2cbffd353671569e064",
         "type": "github"
       },
       "original": {
@@ -306,16 +212,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796054176,
-        "narHash": "sha256-x/SIRUpSU0EhjeubHPUexVVUCHiPXn2sgLF+W106x8M=",
+        "lastModified": 1796442867,
+        "narHash": "sha256-vc76y0ChESUL4pTXJ+PNvgVJLDvauOrU27hgawpK3bQ=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "8427ce843886296bcba163ed3c6ed4368a676362",
+        "rev": "945015d13ccc171a2d58cc5dff9c0ed4331549e1",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
-        "ref": "release-26.05",
+        "ref": "release-26.11",
         "repo": "home-manager",
         "type": "github"
       }
@@ -419,7 +325,7 @@
       "inputs": {
         "flake-compat": "flake-compat_2",
         "nixpkgs": "nixpkgs_4",
-        "systems": "systems_2"
+        "systems": "systems"
       },
       "locked": {
         "lastModified": 1796494405,
@@ -546,16 +452,16 @@
     },
     "nixpkgs_5": {
       "locked": {
-        "lastModified": 1796369363,
-        "narHash": "sha256-ZFSdGT2a6iMRkmZY7tVc6Tuxuh2+udijk/COzwU+9Uo=",
+        "lastModified": 1796288735,
+        "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "64ac961a07ffd23b52f06ae9f6e6fc84dad7906e",
+        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-26.05",
+        "ref": "nixos-26.11",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -583,11 +489,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796528724,
-        "narHash": "sha256-WhB+MZs+ypNqT3wVREYu6eMafzsnxRntEtXUnBs3Gng=",
+        "lastModified": 1796499726,
+        "narHash": "sha256-LRYrwAo3XwDHGFNLCof+i7g30hG0xitALX1kQudeGIk=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "8ec4e50f1adb1bfbe5990eb04b4a2244bafd128a",
+        "rev": "cddb53b5d471435049f2aeb3152030883114513b",
         "type": "github"
       },
       "original": {
@@ -637,7 +543,6 @@
         "apple-fonts": "apple-fonts",
         "apple-silicon": "apple-silicon",
         "dns": "dns",
-        "gsr-ui-nix": "gsr-ui-nix",
         "hajdentity": "hajdentity",
         "hm-unstable": "hm-unstable",
         "home-manager": "home-manager",
@@ -758,21 +663,6 @@
       }
     },
     "systems": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
-    "systems_2": {
       "locked": {
         "lastModified": 1791244623,
         "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
