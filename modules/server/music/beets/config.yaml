@@ -1,4 +1,4 @@
-directory: /shared/music
+directory: /shared
 
 library: /var/lib/beets/library.db
 
@@ -11,6 +11,10 @@ import:
   quiet_fallback: asis
   detail: yes
   duplicate_action: merge
+
+paths:
+  "format:FLAC": music/$albumartist/$album%aunique{}/$track $title
+  default: lossy/$albumartist/$album%aunique{}/$track $title
 
 plugins:
   - chroma

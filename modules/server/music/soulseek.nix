@@ -70,7 +70,10 @@ in
     };
 
     systemd.services."beets-import-soulseek" = {
-      script = "set -eu && ${lib.getExe customBeets} import /shared/downloads/music --quiet";
+      script = ''
+        set -eu
+        ${lib.getExe customBeets} -c ${./beets/config.yaml} import /shared/downloads/music --quiet
+      '';
       serviceConfig = {
         Type = "oneshot";
         User = "root";
