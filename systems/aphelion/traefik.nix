@@ -235,10 +235,6 @@
           };
           ipp.loadBalancer = {
             serversTransport = "insecureTransport";
-            servers = [ { url = "https://100.96.199.124"; } ];
-          };
-          ipp.loadBalancer = {
-            serversTransport = "insecureTransport";
             servers = [ { url = "http://localhost:${toString config.services.immich-public-proxy.port}"; } ];
           };
           ipp-upload.loadBalancer = {
