@@ -24,7 +24,7 @@
           exif = {
             dateTimeOriginal = true;
             timeZone = true;
-            exposureTime= = true;
+            exposureTime = true;
             iso = true;
             fNumber = true;
             focalLength = true;
