@@ -19,7 +19,8 @@
 
   services.navidrome = {
     enable = true;
-    package = unstable.navidrome.withPlugins (p: [
+    package = unstable.navidrome;
+    withPlugins = (p: [
       p.audiomuseai
       p.listenbrainz-daily-playlist
       p.lyrics-plugin

@@ -46,7 +46,7 @@
     enable = true;
     group = "music";
     port = 8686;
-    directories = [ "/shared/lossy" "/shared/music" "/shared/" "/shared/vocaloid" ];
+    directories = [ "/shared/music" "/shared/" "/shared/vocaloid" ];
     environment = {
       LIBRARY_FOLDER = "/shared/music";
       TRUST_PROXY = "true";
