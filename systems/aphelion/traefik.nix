@@ -195,6 +195,29 @@
             tls.certResolver = "letsencrypt";
             middlewares = [ "security-headers" ];
           };
+
+          ipp = {
+            entryPoints = [ "websecure" ];
+            rule = "Host(`photos.esther.tf`)";
+            service = "ipp";
+            tls.certResolver = "letsencrypt";
+            middlewares = [
+              "security-headers"
+              "anubis"
+            ];
+          };
+
+          ipp-upload = {
+            entryPoints = [ "websecure" ];
+            rule = "Host(`photos.esther.tf`) && PathPrefix(`/upload`)";
+            service = "ipp-upload";
+            priority = 10;
+            tls.certResolver = "letsencrypt";
+            middlewares = [
+              "security-headers"
+              "anubis"
+            ];
+          };
         };
 
         services = {
@@ -209,6 +232,18 @@
           sentinel-sec.loadBalancer = {
             serversTransport = "insecureTransport";
             servers = [ { url = "https://100.96.199.124"; } ];
+          };
+          ipp.loadBalancer = {
+            serversTransport = "insecureTransport";
+            servers = [ { url = "https://100.96.199.124"; } ];
+          };
+          ipp.loadBalancer = {
+            serversTransport = "insecureTransport";
+            servers = [ { url = "http://localhost:${toString config.services.immich-public-proxy.port}"; } ];
+          };
+          ipp-upload.loadBalancer = {
+            serversTransport = "insecureTransport";
+            servers = [ { url = "http://localhost:${toString config.services.immich-public-proxy.upload.port}"; } ];
           };
         };
 

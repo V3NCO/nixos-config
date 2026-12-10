@@ -17,6 +17,7 @@
     ../../modules/server/wireguardsrv.nix
     ../../modules/server/anubis.nix
     ../../modules/server/matrix.nix
+    ../../modules/server/immich-public-proxy.nix
     ../../users/venco-server.nix
     ../../modules/server/grafana/aphelion-prometheus.nix
   ];
