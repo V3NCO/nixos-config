@@ -201,10 +201,7 @@
             rule = "Host(`photos.esther.tf`)";
             service = "ipp";
             tls.certResolver = "letsencrypt";
-            middlewares = [
-              "security-headers"
-              "anubis"
-            ];
+            middlewares = ["security-headers"];
           };
 
           ipp-upload = {
@@ -213,10 +210,7 @@
             service = "ipp-upload";
             priority = 10;
             tls.certResolver = "letsencrypt";
-            middlewares = [
-              "security-headers"
-              "anubis"
-            ];
+            middlewares = ["security-headers"];
           };
         };
 
