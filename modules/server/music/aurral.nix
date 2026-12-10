@@ -21,7 +21,7 @@
   services.aurral = {
     enable = true;
     group = "music";
-    plugins = with pkgs.aurralPlugins [road-trip metadata];
+    plugins = with pkgs.aurralPlugins; [road-trip metadata];
     port = 8686;
     directories = [ "/shared/music" "/shared/" "/shared/vocaloid" ];
     environment = {
