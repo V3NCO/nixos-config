@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 {
   homelab = {
     ports = [ config.services.aurral.port ];
