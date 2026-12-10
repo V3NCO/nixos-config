@@ -1,7 +1,7 @@
 { config, ... }:
 {
   homelab = {
-    ports = [ config.services.aurral.port config.services.lidarr.settings.server.port ];
+    ports = [ config.services.aurral.port ];
     services = {
       aurral = {
         subdomain = "aurral";
@@ -15,36 +15,13 @@
           "security-headers"
         ];
       };
-      lidarr = {
-        subdomain = "lidarr";
-        zone = "v3nco";
-        upstream = {
-          scheme = "http";
-          host = "127.0.0.1";
-          port = config.services.lidarr.settings.server.port;
-        };
-        middlewares = [
-          "security-headers"
-        ];
-      };
     };
   };
-
-  services.lidarr = {
-    enable = true;
-    group = "music";
-    settings = {
-      server = {
-        port = 8193;
-      };
-    };
-  };
-
-
 
   services.aurral = {
     enable = true;
     group = "music";
+    plugins = with pkgs.aurralPlugins [road-trip metadata];
     port = 8686;
     directories = [ "/shared/music" "/shared/" "/shared/vocaloid" ];
     environment = {
@@ -55,5 +32,4 @@
 
   users.groups.music = {};
   users.users.aurral.group = "music";
-  users.users.lidarr.group = "music";
 }
