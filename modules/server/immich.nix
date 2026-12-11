@@ -85,7 +85,7 @@
         syncQuotaUsage = true;
       };
       server = {
-        externalDomain = "https://immich.v3nco.dev";
+        externalDomain = "https://photos.esther.tf";
         publicUsers = true;
       };
       storageTemplate = {
