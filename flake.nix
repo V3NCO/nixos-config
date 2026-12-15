@@ -94,6 +94,10 @@
       url = "github:kirelagin/dns.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    sharkey-flake = {
+      url = "git+https://turning.computers.gay/sodiboo/sharkey-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
 
     # asahi-firmware = {
@@ -102,7 +106,7 @@
     # };
   };
 
-  outputs = { self, nixpkgs, apple-silicon, ... }@inputs:
+  outputs = { self, nixpkgs, ... }@inputs:
   {
     nixosConfigurations.quasar = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
