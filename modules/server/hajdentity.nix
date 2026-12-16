@@ -105,22 +105,22 @@
   };
 
   services.postgresql.settings = {
-      max_connections = "500";
-      shared_buffers = "6GB";
-      effective_cache_size = "18GB";
-      maintenance_work_mem = "1536MB";
-      checkpoint_completion_target = "0.9";
-      wal_buffers = "16MB";
-      random_page_cost = "1.1";
-      effective_io_concurrency = "1000";
-      maintenance_io_concurrency = "1000";
-      work_mem = "5MB";
-      jit = "off";
-      min_wal_size = "1GB";
-      max_wal_size = "4GB";
-      max_worker_processes = "12";
-      max_parallel_workers_per_gather = "4";
-      max_parallel_workers = "12";
-      max_parallel_maintenance_workers = "4";
+    max_connections = "500";
+    shared_buffers = "6GB";
+    effective_cache_size = "18GB";
+    maintenance_work_mem = "1536MB";
+    checkpoint_completion_target = "0.9";
+    wal_buffers = "16MB";
+    random_page_cost = "1.1";
+    effective_io_concurrency = "1000";
+    maintenance_io_concurrency = "1000";
+    work_mem = "5MB";
+    jit = "off";
+    min_wal_size = "1GB";
+    max_wal_size = "4GB";
+    max_worker_processes = "12";
+    max_parallel_workers_per_gather = "4";
+    max_parallel_workers = "12";
+    max_parallel_maintenance_workers = "4";
   };
 }
