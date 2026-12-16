@@ -1,3 +1,4 @@
+# Wait for https://activitypub.software/TransFem-org/Sharkey/-/merge_requests/1362 or https://activitypub.software/TransFem-org/Sharkey/-/milestones/5#tab-issues
 { lib, config, pkgs, inputs, ... }:
 {
   imports = [ inputs.sharkey-flake.nixosModules.sharkey ];
