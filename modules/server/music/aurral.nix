@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, unstable, ... }:
 {
   homelab = {
     ports = [ config.services.aurral.port ];
@@ -21,8 +21,8 @@
   services.aurral = {
     enable = true;
     group = "music";
-    package = pkgs.aurral.overrideAttrs (_: { doCheck = false; }); 
-    plugins = with pkgs.aurralPlugins; [road-trip metadata];
+    package = unstable.aurral;
+    plugins = with unstable.aurralPlugins; [road-trip metadata];
     port = 8686;
     directories = [ "/shared/music" "/shared/" "/shared/vocaloid" ];
     environment = {
