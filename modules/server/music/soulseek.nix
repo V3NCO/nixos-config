@@ -5,12 +5,12 @@ let
     pluginOverrides = {
       beetcamp = {
         enable = true;
-        propagatedBuildInputs = [ unstable.python315Packages.beetcamp ];
+        propagatedBuildInputs = [ unstable.python314Packages.beetcamp ];
       };
       youtube = {
         enable = true;
         propagatedBuildInputs = [
-          (unstable.python315Packages.buildPythonPackage rec {
+          (unstable.python314Packages.buildPythonPackage rec {
             pname = "beets-youtube";
             version = "0.1.0";
             src = unstable.fetchFromGitHub {
@@ -20,7 +20,7 @@ let
               hash = "sha256-n5wssgsNZOXNcX2fhORPtCozIqTUSXHfL0EQ8gbsN3k=";
             };
             format = "setuptools";
-            propagatedBuildInputs = with unstable.python315Packages; [
+            propagatedBuildInputs = with unstable.python314Packages; [
               ytmusicapi
               requests
               pillow
