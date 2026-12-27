@@ -1,7 +1,7 @@
 { pkgs, unstable, lib, config, ... }:
 
 let
-  customBeets = (unstable.python315Packages.beets.override {
+  customBeets = (unstable.python314Packages.beets.override {
     pluginOverrides = {
       beetcamp = {
         enable = true;
