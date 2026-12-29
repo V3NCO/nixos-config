@@ -99,7 +99,9 @@ in
         ".*Vylet Pony.*"
         ".*Gonarch's Lair.*"
       ];
+      shares.cache.retention = 1440;
       remote_file_management = true;
+      soulseek.description = "Hiya! Share refreshes happen every day, so if you can't download a file either my slow interent gave up or a tagger moved files around and it'll be back tomorrow!";
     };
     domain = null;
   };
