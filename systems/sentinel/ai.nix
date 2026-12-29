@@ -1,4 +1,4 @@
-{ pkgs, lib, unstable, config, ... }:
+{ pkgs, lib, config, ... }:
 {
   hardware.cpu.intel.npu.enable = true;
 
@@ -52,7 +52,7 @@
     enable = true;
     host = "0.0.0.0";
     port = 11434;
-    package = unstable.ollama-vulkan;
+    package = pkgs.ollama-vulkan;
     environmentVariables = {
       OLLAMA_NUM_PARALLEL = "1";
     };
