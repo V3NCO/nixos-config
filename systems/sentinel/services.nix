@@ -2,7 +2,7 @@
 {
   imports = [
     ../../modules/server/vm
-    ./syncthing.nix
+    ./share.nix
     ../../modules/server/port-conflicts.nix
     ../../modules/server/immich.nix
     ../../modules/server/vaultwarden.nix
@@ -21,7 +21,6 @@
 
   system.activationScripts.shared-acl = {
     text = ''
-      chown syncthing:music /shared || true
       chmod 2770 /shared || true
       ${pkgs.acl}/bin/setfacl -R -m g:music:rwx /shared || true
       ${pkgs.acl}/bin/setfacl -R -m m::rwx /shared || true

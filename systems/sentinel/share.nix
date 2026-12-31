@@ -1,0 +1,94 @@
+{ config, pkgs, inputs, ... }:
+let
+  copysettings = config.services.copyparty.settings;
+
+  ftpPassive = { from = 12000; to = 12049; };
+  tftpData = { from = 12050; to = 12099; };
+  range = r: "${toString r.from}-${toString r.to}";
+
+  lanRules = {
+    allowedTCPPorts = [ copysettings.ftp copysettings.sftp ];
+    allowedTCPPortRanges = [ ftpPassive ];
+    allowedUDPPorts = [ copysettings.tftp ];
+    allowedUDPPortRanges = [ tftpData ];
+  };
+in
+{
+  imports = [ inputs.copyparty.nixosModules.default ];
+  nixpkgs.overlays = [ inputs.copyparty.overlays.default ];
+
+  homelab = {
+    ports = [ copysettings.p copysettings.ftp copysettings.sftp copysettings.tftp ];
+
+    services.copyparty = {
+      subdomain = "cp";
+      zone = "v3nco";
+      upstream = {
+        scheme = "http";
+        host = "127.0.0.1";
+        port = copysettings.p;
+      };
+      middlewares = [ "security-headers" "local-ipwhitelist" ];
+    };
+  };
+
+  networking.firewall.interfaces = {
+    br0 = lanRules;
+    tailscale0 = lanRules;
+  };
+
+  services.copyparty = {
+    enable = true;
+    user = "copyparty";
+    group = "copyparty";
+
+    package = pkgs.copyparty-most;
+
+    settings = {
+      name = "quasarparty";
+      site = "https://cp.v3nco.dev/";
+      no-reload = true;
+
+      i = "127.0.0.1";
+      p = 3289;
+
+      xff-hdr = "x-real-ip";
+      rproxy = 1;
+
+      ftp-i = "0.0.0.0";
+      ftp = 3921;
+      ftp-pr = range ftpPassive;
+
+      sftp-i = "0.0.0.0";
+      sftp = 2389;
+      sftp-pw = true;
+
+      tftp-i = "0.0.0.0";
+      tftp = 3969;
+      tftp-pr = range tftpData;
+
+      usernames = true;
+      shr = "/shr";
+      rss = true;
+      e2dsa = true;
+      e2ts = true;
+      hist = "/var/lib/copyparty";
+    };
+
+    accounts.esther.passwordFile = "/var/lib/secrets/copyparty/esther_pw";
+
+    groups.admin = [ "esther" ];
+
+    volumes."/shared" = {
+      path = "/shared";
+      access = {
+        r = "*";
+        rwmda = "@admin";
+      };
+      flags = {
+        fk = 4;
+        scan = 60;
+      };
+    };
+  };
+}

@@ -42,6 +42,7 @@ jobs:
             zen-browser
             apple-fonts
             niri-flake
+            copyparty
             apple-silicon
             silentSDDM
             noctalia

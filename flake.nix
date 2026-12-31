@@ -98,6 +98,7 @@
       url = "git+https://turning.computers.gay/sodiboo/sharkey-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    inputs.copyparty.url = "github:9001/copyparty";
 
 
     # asahi-firmware = {
