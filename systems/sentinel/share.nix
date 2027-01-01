@@ -105,4 +105,16 @@ in
       };
     };
   };
+
+  services.nfs.server = {
+    enable = true;
+    exports = ''
+      /shared  192.168.0.0/24(rw,sync,no_subtree_check,no_root_squash) 100.64.0.0/10(rw,sync,no_subtree_check,no_root_squash)
+    '';
+  };
+
+  networking.firewall = {
+    allowedTCPPorts = [ 2049 ];
+    trustedInterfaces = [ "tailscale0" ];
+  };
 }

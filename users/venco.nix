@@ -89,6 +89,7 @@
       crush
       vhs
       skate
+      waypipe
     ];
   };
 
