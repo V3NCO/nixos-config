@@ -42,7 +42,20 @@ in
     user = "copyparty";
     group = "copyparty";
 
-    package = pkgs.copyparty-most;
+    package = pkgs.copyparty.override {
+      withHashedPasswords = true;
+      withCertgen = true;
+      withThumbnails = true;
+      withFastThumbnails = true;
+      withMediaProcessing = true;
+      withBasicAudioMetadata = true;
+      withZeroMQ = true;
+      withFTP = true;
+      withFTPS = true;
+      withTFTP = true;
+      withSMB = false;
+      withMagic = true;
+    };
 
     settings = {
       name = "quasarparty";
