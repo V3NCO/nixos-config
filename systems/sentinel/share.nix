@@ -40,7 +40,7 @@ in
   services.copyparty = {
     enable = true;
     user = "copyparty";
-    group = "copyparty";
+    group = "music";
 
     package = pkgs.copyparty.override {
       withHashedPasswords = true;
