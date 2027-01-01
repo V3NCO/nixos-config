@@ -55,7 +55,7 @@ in
       withTFTP = true;
       withSMB = false;
       withMagic = true;
-      extraPythonPackages = [ pkgs.python3Packages.paramiko ];
+      extraPythonPackages = (p: [ p.paramiko ]);
     };
 
     settings = {
